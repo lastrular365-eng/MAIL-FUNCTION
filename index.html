@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MailFlow — Gmail Campaigns</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">M</span><div><b>MailFlow</b><small>GMAIL CAMPAIGNS</small></div></div>
+    <div class="nav active">▦ &nbsp; Campaign dashboard</div>
+    <div class="sidebar-note"><b>Safe sending</b><p>Only contact people who agreed to receive your emails. A delay does not guarantee inbox placement.</p></div>
+    <div class="side-footer">Made for responsible email outreach</div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><p class="eyebrow">WORKSPACE</p><h1>Email campaign</h1></div><div class="account"><span id="accountDot" class="dot"></span><span id="accountLabel">Not connected</span><button id="connectBtn" class="btn btn-light">Connect Google</button></div></header>
+    <section class="stats">
+      <article class="stat"><span>Total recipients</span><strong id="totalStat">0</strong><small>Max 50 per task</small></article>
+      <article class="stat"><span>Successful</span><strong class="green" id="successStat">0</strong><small>Accepted by Gmail API</small></article>
+      <article class="stat"><span>Failed</span><strong class="red" id="failedStat">0</strong><small>Needs review</small></article>
+      <article class="stat"><span>Remaining</span><strong id="remainingStat">0</strong><small>Not yet attempted</small></article>
+    </section>
+    <section class="workspace">
+      <div class="panel compose">
+        <div class="panel-head"><div><p class="eyebrow">NEW CAMPAIGN</p><h2>Compose your email</h2></div><span class="pill">Up to 50 recipients</span></div>
+        <label>Recipients <span class="muted">Add individually or paste a list</span></label>
+        <div class="recipient-add"><input id="recipientInput" type="email" placeholder="name@example.com"><button id="addBtn" class="btn btn-light">Add email</button></div>
+        <textarea id="bulkInput" rows="4" placeholder="Paste multiple email addresses separated by commas, spaces, or new lines..."></textarea>
+        <div class="inline-actions"><button id="bulkAddBtn" class="btn btn-light">Add pasted addresses</button><span id="recipientCount" class="muted">0 / 50 added</span></div>
+        <div id="recipientChips" class="chips"><span class="empty">Your recipients will appear here.</span></div>
+        <div class="field"><label for="subject">Subject</label><input id="subject" maxlength="180" placeholder="Write a clear subject"></div>
+        <div class="field"><label for="message">Compose message</label><textarea id="message" rows="7" placeholder="Write your email here..."></textarea><small class="muted">Plain text email. Keep it relevant and identify yourself clearly.</small></div>
+        <div class="settings-row"><div><label for="delay">Delay between emails</label><div class="muted">Minimum 5 seconds</div></div><div class="delay-control"><input id="delay" type="number" min="5" max="3600" value="5"><span>seconds</span></div></div>
+        <div class="notice">Send only to recipients who have explicitly opted in. Include your identity and a working unsubscribe method in the message where applicable. Gmail quotas and policies still apply.</div>
+        <div class="campaign-actions"><button id="startBtn" class="btn btn-primary">▶ &nbsp; Start campaign</button><button id="pauseBtn" class="btn btn-light" disabled>Ⅱ &nbsp; Pause</button><button id="resetBtn" class="btn btn-ghost">Reset task</button></div>
+      </div>
+      <div class="right-column">
+        <div class="panel progress-panel"><div class="panel-head"><div><p class="eyebrow">LIVE MONITOR</p><h2>Campaign progress</h2></div><span id="statusPill" class="status">Ready</span></div>
+          <div class="progress-number"><strong id="progressPercent">0%</strong><span id="progressText">0 of 0 attempted</span></div><div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+          <div class="progress-legend"><span><i class="legend-green"></i> Success</span><span><i class="legend-red"></i> Failed</span><span><i class="legend-gray"></i> Remaining</span></div>
+          <div id="completeBox" class="complete hidden">✓ &nbsp; Campaign completed</div>
+        </div>
+        <div class="panel log-panel"><div class="panel-head"><div><p class="eyebrow">ACTIVITY</p><h2>Live activity log</h2></div><button id="clearLogBtn" class="text-btn">Clear</button></div><div id="log" class="log"><div class="log-empty">Your campaign activity will show here.</div></div></div>
+        <div class="panel how-panel"><b>How it works</b><ol><li>Connect your Google account securely.</li><li>Add up to 50 opted-in recipients.</li><li>Review your subject and message.</li><li>Start; the app sends sequentially with your chosen delay.</li></ol></div>
+      </div>
+    </section>
+    <footer>MailFlow · Gmail API · Netlify Functions</footer>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body></html>
